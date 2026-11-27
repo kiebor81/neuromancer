@@ -141,3 +141,7 @@ flowchart TD
     Validation --> Failure["Verify the rejection propagates through native validation"]
     Mechanism -->|No| Manual["Document the gap for manual review"]
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
