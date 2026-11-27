@@ -24,11 +24,27 @@ For example, in Claude Code the adoption skill should be at `.claude/skills/neur
 
 ### Give your agent some project context
 
-Open your project in your coding agent and ask:
+Your agent needs a working picture of what you're building: how the main components fit together, where data and responsibilities belong, and which constraints and design decisions guide the work. In an existing project, much of that picture comes from the code. In a new project, it starts with your goals, constraints, and the decisions still to be made.
+
+Adoption establishes that shared context, building on code, documentation, tests, and tooling where they exist. It records what's already there and which decisions are proposed or agreed, so future tasks can build on the same understanding. That context carries forward when you return in a new session or hand work to another agent.
+
+#### Adoption
+
+For an existing project, open it in your coding agent and ask:
 
 > Use `neuromancer-adopt` to look at how this project is organized and help me document its architecture, important rules, and existing checks. Build on the tools and conventions already here.
 
 This creates or updates an **architecture contract**: a record of how the project fits together, who owns what, and which rules changes must respect. It also identifies existing problems, open decisions, and the checks and approvals your project needs. Your project's rules determine which decisions need approval; recording a stage's results doesn't itself create a human checkpoint.
+
+#### Starting a new project
+
+Adoption also works before there's any code. It helps establish the initial architecture contract from your goals and constraints. Where architecture choices are open, it can bring in `neuromancer-evaluate-patterns` to compare approaches and `neuromancer-design` to record the proposed design. If you only want to work out those foundations, start with `neuromancer-adopt` and describe the project you have in mind.
+
+When you're ready to take an idea through to a first working feature, start with `neuromancer-deliver`. It brings in adoption when project context needs establishing, then coordinates the requirements, design, planning, implementation, and checks the work needs. You can give it that outcome in one request:
+
+> Use `neuromancer-deliver` to start [project] and build [first feature]. Establish the project foundations, work through the requirements and design, and continue through implementation and verification within the agreed scope and authority.
+
+Open architecture choices remain proposals until the applicable approval is recorded. Delivery continues with work whose decisions and prerequisites are settled.
 
 Each agent has its own way to discover and invoke skills. You can name a skill in your request, as in the examples here, or use the explicit invocation shown in its setup guide.
 
