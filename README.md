@@ -2,54 +2,56 @@
 
 As a project grows, it gets harder to remember why things were built a certain way, where a new feature belongs, and what needs checking before a change is ready.
 
-Neuromancer is a collection of Codex skills that helps you work through those questions. Give Codex an outcome, and `neuromancer-deliver` coordinates the work from understanding the change through implementation and verification, within the scope and authority you've given it. It selects the skills the work needs and carries their results forward. You can also start with a specific question: which parts of this code are hardest to change, what does this feature affect, or where did the last session leave off?
+Neuromancer is a collection of agent skills that helps you work through those questions. Give your coding agent an outcome, and `neuromancer-deliver` coordinates the work from understanding the change through implementation and verification, within the scope and authority you've given it. It selects the skills the work needs and carries their results forward. You can also start with a specific question: which parts of this code are hardest to change, what does this feature affect, or where did the last session leave off?
 
-For a solo developer, that means keeping decisions and progress somewhere you and Codex can return to. For a team, those same records give contributors a shared understanding of the architecture, responsibilities, and reviews a change needs.
+For a solo developer, that means keeping decisions and progress somewhere you and your agent can return to. For a team, those same records give contributors a shared understanding of the architecture, responsibilities, and reviews a change needs, including when they use different agents.
 
-Neuromancer works with your project's existing tools and approval process. The skills guide Codex, while checks in your repository enforce the rules you adopt. Bundled templates help when you need a starting point.
+Neuromancer works with Codex, Claude Code, and other coding agents that support the [Agent Skills format](https://agentskills.io/specification). The same skills work with your project's existing tools and approval process. The skills guide the agent, while checks in your repository enforce the rules you adopt. Bundled templates help when you need a starting point.
 
 ## Get started
 
 ### Install the skills
 
-To install the full collection, paste this into Codex:
+Get a checkout of [this repository](https://github.com/kiebor81/neuromancer), then copy each `neuromancer-*` directory from [`skills/`](skills/) into your agent's project skills directory. Keep each `SKILL.md` with its `references/` directory, and install the full collection so the skills can find one another.
 
-> `$skill-installer` Install the full Neuromancer package from `https://github.com/kiebor81/neuromancer`. Find every `neuromancer-*` directory under `skills/` that contains a `SKILL.md` and pass the individual directories to `--path` in one installer run.
+| Agent | Project skills directory | Explicit use | Setup guide |
+| --- | --- | --- | --- |
+| Codex | `.agents/skills/` | `$neuromancer-deliver` | [Codex](docs/agents/codex.md) |
+| Claude Code | `.claude/skills/` | `/neuromancer-deliver` | [Claude Code](docs/agents/claude-code.md) |
+| GitHub Copilot | `.github/skills/` | Ask to use `neuromancer-deliver` | [Copilot](docs/agents/copilot.md) |
 
-The installer puts the skills in your Codex user skills directory, which defaults to `~/.codex/skills`. You can ask for a particular branch or tag if needed.
+For example, in Claude Code the adoption skill should be at `.claude/skills/neuromancer-adopt/SKILL.md`. The setup guides also cover personal installation and each agent's conventions.
 
-If you'd prefer to keep the skills in one project, copy each `neuromancer-*` directory from [`skills/`](skills/) into that project's `.agents/skills/` directory. Keep each `SKILL.md` with its `references/` directory. For example, the adoption skill should be at `.agents/skills/neuromancer-adopt/SKILL.md`.
+### Give your agent some project context
 
-### Give Codex some project context
+Open your project in your coding agent and ask:
 
-Open your project in Codex and start with:
-
-> `$neuromancer-adopt` Look at how this project is organized and help me document its architecture, important rules, and existing checks. Build on the tools and conventions already here.
+> Use `neuromancer-adopt` to look at how this project is organized and help me document its architecture, important rules, and existing checks. Build on the tools and conventions already here.
 
 This creates or updates an **architecture contract**: a record of how the project fits together, who owns what, and which rules changes must respect. It also identifies existing problems, open decisions, and the checks and approvals your project needs. Your project's rules determine which decisions need approval; recording a stage's results doesn't itself create a human checkpoint.
 
-You can find installed skills by typing `$`, or browse them with `/skills`. See the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills) for more about using skills.
+Each agent has its own way to discover and invoke skills. You can name a skill in your request, as in the examples here, or use the explicit invocation shown in its setup guide.
 
 ## What would you like to work on?
 
 Start with the question you have. These prompts are examples you can adapt to your project.
 
-| You want to… | Try asking Codex… |
+| You want to… | Try asking your agent… |
 | --- | --- |
-| Deliver a feature | `$neuromancer-deliver` Build [feature], from requirements through implementation and verification. Continue through the stages within the agreed scope and existing authority. Surface decisions that need my input and keep independent work moving. |
-| Think through a feature | `$neuromancer-deliver` Help me turn [idea] into a spec and implementation plan. Stop before implementation. |
-| Build a planned feature | `$neuromancer-deliver` Implement the approved plan for [feature] and run the checks it needs. |
-| Pick up where you left off | `$neuromancer-deliver` Resume [feature] from the saved records. Check what's still valid and continue the work that's ready. |
-| Understand difficult code | `$neuromancer-code-hygiene` Assess [area] and explain which maintainability problems matter most, with examples from the code. |
-| Review a change | `$neuromancer-review` Review [change] against the agreed requirements and architecture. Explain any problems and what still needs checking. |
-| Check the project's rules | `$neuromancer-audit` Check whether [area] follows our agreed rules and whether the checks still cover them. Report your findings without changing files. |
-| Find out where things stand | `$neuromancer-status` What's complete, what's ready to work on, and what's blocked for [feature or release]? |
+| Deliver a feature | Use `neuromancer-deliver` to build [feature], from requirements through implementation and verification. Continue through the stages within the agreed scope and existing authority. Surface decisions that need my input and keep independent work moving. |
+| Think through a feature | Use `neuromancer-deliver` to help me turn [idea] into a spec and implementation plan. Stop before implementation. |
+| Build a planned feature | Use `neuromancer-deliver` to implement the approved plan for [feature] and run the checks it needs. |
+| Pick up where you left off | Use `neuromancer-deliver` to resume [feature] from the saved records. Check what's still valid and continue the work that's ready. |
+| Understand difficult code | Use `neuromancer-code-hygiene` to assess [area] and explain which maintainability problems matter most, with examples from the code. |
+| Review a change | Use `neuromancer-review` to review [change] against the agreed requirements and architecture. Explain any problems and what still needs checking. |
+| Check the project's rules | Use `neuromancer-audit` to check whether [area] follows our agreed rules and whether the checks still cover them. Report your findings without changing files. |
+| Find out where things stand | Use `neuromancer-status` to report what's complete, what's ready to work on, and what's blocked for [feature or release]. |
 
 ## How the skills work together
 
-`neuromancer-deliver` is the orchestration skill. For an end-to-end request, it tells Codex to continue through the applicable stages within the authorized scope. You can describe the outcome once and let Codex select and use the individual skills as the work progresses.
+`neuromancer-deliver` is the orchestration skill. For an end-to-end request, it tells the agent to continue through the applicable stages within the authorized scope. You can describe the outcome once and let the agent select and use the individual skills as the work progresses.
 
-If the idea is still taking shape, discovery clarifies the scope. Requirements describe what the feature should do and how you'll know it works. Design handles open architecture decisions, and planning puts dependent work in order. These are stages Codex works through; your project's approval rules determine where a decision needs someone else's input.
+If the idea is still taking shape, discovery clarifies the scope. Requirements describe what the feature should do and how you'll know it works. Design handles open architecture decisions, and planning puts dependent work in order. These are stages the agent works through; your project's approval rules determine where a decision needs someone else's input.
 
 ### Choosing the route
 
@@ -74,7 +76,7 @@ flowchart TD
 
 ### Keeping the work moving
 
-The delivery and implementation skills tell Codex to continue with ready work, use `neuromancer-debug` when a check fails, and keep independent work moving when one part is blocked. Within an authorized fix, debugging leads back to implementation and another check. Saved decisions and results give a later session the context to resume from the earliest stage affected by a change.
+The delivery and implementation skills tell the agent to continue with ready work, use `neuromancer-debug` when a check fails, and keep independent work moving when one part is blocked. Within an authorized fix, debugging leads back to implementation and another check. Saved decisions and results give a later session the context to resume from the earliest stage affected by a change, including when you switch agents.
 
 ```mermaid
 flowchart TD
@@ -91,9 +93,9 @@ flowchart TD
     Input -->|Prerequisite resolved| Ready
 ```
 
-Many checks are work Codex can perform itself: running tests, checking requirements coverage, updating documentation, and recording evidence. Human input matters where a material choice remains unresolved, authority is missing, or the project requires a human decision or review. A required approval still has to cover the affected work. Drafting and independently authorized work can continue while that approval is pending.
+Many checks are work the agent can perform itself: running tests, checking requirements coverage, updating documentation, and recording evidence. Human input matters where a material choice remains unresolved, authority is missing, or the project requires a human decision or review. A required approval still has to cover the affected work. Drafting and independently authorized work can continue while that approval is pending.
 
-This coordination happens through Codex following the skills in a session, with project records supporting later resumption. Codex's permissions and other applicable instructions still govern what it can do.
+This coordination happens through your coding agent following the skills in a session, with project records supporting later resumption. The agent's permissions, tools, and other applicable instructions still govern what it can do. Parallel work uses the host's delegation capabilities when available and authorized; work that can safely run sequentially can proceed in the same session.
 
 The [feature workflow](skills/neuromancer-deliver/references/feature-workflow.md) explains stage handoffs, dependencies, and resumption in detail.
 

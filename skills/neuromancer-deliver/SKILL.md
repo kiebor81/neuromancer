@@ -6,13 +6,15 @@ description: Use to prepare or carry out a feature across multiple workflow stag
 
 Read [the doctrine](references/doctrine.md) before acting. Use [the feature workflow](references/feature-workflow.md) to select stages and handle dependent features. Each stage works with the target repository's existing records, tooling, and approval process.
 
+Resolve referenced skills through the host's supported skill discovery and loading mechanism. Load each selected skill's instructions and required references before applying it; naming a skill in a plan does not execute it. If native skill loading is unavailable, read the installed skill's `SKILL.md` and references through permitted file tools when the host allows this. Respect disabled skills and access restrictions. If required instructions or capabilities remain unavailable, record the affected work as blocked and continue authorized independent work.
+
 For end-to-end delivery, carry each stage's results directly into the next ready stage or task without waiting for the user to invoke another skill. Stage handoffs, milestones, and progress reports do not create approval gates. Reuse authorization and recorded approvals that still cover the work; do not request renewed confirmation solely because the stage changed. Existing scope limits, required approvals, independent review, and execution permissions still apply.
 
 Continue until the user's requested stopping point or verified completion. When a material decision, required approval, or external prerequisite is missing, block the dependent work and continue authorized independent work. If no meaningful authorized progress is possible, report the specific blocker and the input or action needed to resume. Respect preparation-only and individual-stage requests.
 
 For runtime AI, use the AI handoffs in the feature workflow. When requested, apply [the TOGAF ADM crosswalk](references/togaf-ai-crosswalk.md) to the project's existing architecture records.
 
-Use [the parallel work guidance](references/parallel-work.md) for authorized concurrent execution. Before closing shared work, verify the combined candidate and its current evidence.
+Use [the parallel work guidance](references/parallel-work.md) for authorized concurrent execution. When delegation is unavailable or unauthorized, execute work that can safely proceed sequentially in the current session. Keep any required independent review assigned to an eligible reviewer. Before closing shared work, verify the combined candidate and its current evidence.
 
 For release preparation, promotion, or deployed verification, use [the release readiness guidance](../neuromancer-plan/references/release-readiness.md) and keep the candidate and deployment authority tied to the requested stage.
 

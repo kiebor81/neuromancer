@@ -1,4 +1,6 @@
 # Neuromancer project guidance
+Keep the architecture contract, feature records, approvals, and verification evidence at their linked project locations for every agent. Before resuming work, read those shared records and check their current scope and applicability. Use the active host's supported skill loading and tools within its permissions.
+
 Read the approved architecture contract before architectural or implementation changes. Use supported extension paths and authoritative state interfaces. Run required native architecture checks alongside existing tests. Do not bypass or weaken checks, alter approved boundaries, or introduce exceptions without explicit independent approval. Report failed or unverified invariants before closure. Use `neuromancer-deliver` for feature work spanning multiple stages and `neuromancer-status` for progress reports. During adoption, identify the project's contract and feature records, the approval authority, and the actual validation commands.
 
 For the affected scope, retrieve the applicable pattern decisions and invariant IDs from the contract. Follow the linked decisions for rationale, supported extension paths, and conditions for reconsidering the choice.

@@ -32,6 +32,8 @@ Record each required approval with its authority, scope, exact approved proposal
 
 When resuming, recheck current scope, the contract revision, approvals, source changes, and saved evidence. Revisit affected stages when their inputs changed, including downstream consumers of a changed public interface or invariant. Continue from the earliest affected stage and retain verified progress elsewhere. Preserve results for superseded candidates as history and recheck applicability before publishing the current disposition.
 
+Use these same project records when the executing agent or host changes. Resolve recorded skill names through the current host and confirm its actual tool access and execution permissions. Prior authorization and evidence remain applicable only to the scope, revision, target, and authority they cover; an agent change neither grants new permissions nor requires discarding valid progress.
+
 ## Dependent features
 
 Identify the specific upstream milestone each feature needs, such as an approved interface or an applied migration. Check that each prerequisite has an owner and the dependency chain has no cycles. Order work by these milestones. Prepare independent drafts and execute ready work within scope. A downstream draft can reference a tentative interface when marked as such. Treat that dependency as unsatisfied until the required upstream commitment or evidence exists.
