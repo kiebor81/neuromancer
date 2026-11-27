@@ -1,0 +1,20 @@
+---
+name: neuromancer-deliver
+description: Use to prepare or carry out a feature across multiple workflow stages, resume feature delivery, or coordinate a roadmap of dependent features through Neuromancer.
+---
+# neuromancer-deliver
+
+Read [the doctrine](references/doctrine.md) before acting. Use [the feature workflow](references/feature-workflow.md) to select stages and handle dependent features. Each stage works with the target repository's existing records, tooling, and approval process.
+
+For runtime AI, use the AI handoffs in the feature workflow. When requested, apply [the TOGAF ADM crosswalk](references/togaf-ai-crosswalk.md) to the project's existing architecture records.
+
+Use [the parallel work guidance](references/parallel-work.md) for authorized concurrent execution. Before closing shared work, verify the combined candidate and its current evidence.
+
+For release preparation, promotion, or deployed verification, use [the release readiness guidance](../neuromancer-plan/references/release-readiness.md) and keep the candidate and deployment authority tied to the requested stage.
+
+1. Determine whether the request is to prepare a feature, deliver it, or resume authorized work. Use `neuromancer-status` for progress, `neuromancer-audit` for a read-only examination of governing controls, and `neuromancer-code-hygiene` for a read-only maintainability assessment. Keep the scope and stopping point from the user's request.
+2. Load the governing architecture contract, relevant feature records, and recorded approvals and verification. If governance needs to be established, use `neuromancer-adopt` within the requested scope. Reuse the feature ID and durable record when resuming. Start at the earliest applicable stage with missing or stale inputs and preserve evidence that still applies elsewhere.
+3. Apply `neuromancer-discover`, `neuromancer-specify`, `neuromancer-design`, and `neuromancer-plan` where required. Use `neuromancer-code-hygiene` when scoping a material refactor or a maintainability obstacle makes the change unsafe to plan from existing evidence. For an understood, bounded change that preserves behavior and approved boundaries, use the work item and approved extension path. In a preparation request, produce the requested draft or plan using proposed inputs where sufficient. Record draft preparation and pending execution prerequisites for each affected slice.
+4. For delivery, verify that required approvals cover the scope and proposal revision before executing the affected work. Apply `neuromancer-implement` to ready work and `neuromancer-enforce` to approved invariant controls when applicable. Route requested deviations through `neuromancer-exception`. Continue authorized independent work when another slice is blocked. At closure, apply [the shared verification guidance](../neuromancer-review/references/verification.md) to all gates for the requested scope. Use `neuromancer-review` and its recorded disposition when required. For work that closes on native checks, use the saved implementation and gate evidence under the project's closure rules.
+
+Report the records updated, the evidence for the stage reached, and any prerequisites still open. Continue through applicable stages within the authorized scope. Apply the individual stage skills directly when the user requests one stage.
