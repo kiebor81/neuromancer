@@ -170,11 +170,19 @@ For changes involving identity, permissions, sensitive data, or external systems
 
 If your product includes AI integration, remote reasoning, or an agent, three skills cover additional questions:
 
-- **What is it allowed to do?** `neuromancer-define-agency` records delegated authority, approval limits, and human accountability.
-- **How are those limits enforced?** `neuromancer-design-ai-controls` helps design boundaries around data, tools, and policy.
-- **How will you know it's ready?** `neuromancer-assure-ai` connects evaluation scenarios, quality thresholds, and failure handling to the version and configuration being tested.
+##### **What is it allowed to do?** 
 
-These skills address AI in the product you're building. The [AI operations guidance](skills/neuromancer-plan/references/ai-operations.md) covers pilots, production, and expanding an agent's authority. Teams using TOGAF can also use the [ADM crosswalk](skills/neuromancer-deliver/references/togaf-ai-crosswalk.md) to connect this work to existing architecture records.
+`neuromancer-define-agency` records delegated authority, approval limits, and human accountability.
+
+##### **How are those limits enforced?** 
+
+`neuromancer-design-ai-controls` helps design boundaries around data, tools, and policy.
+
+##### **How will you know it's ready?** 
+
+`neuromancer-assure-ai` connects evaluation scenarios, quality thresholds, and failure handling to the version and configuration being tested.
+
+These skills address AI in the product you're building. The [AI operations guidance](skills/neuromancer-plan/references/ai-operations.md) covers pilots, production, and expanding an agent's authority.
 
 ## Keeping architecture documentation useful
 
