@@ -1,146 +1,220 @@
 # Neuromancer
 
-Neuromancer is a library of Codex skills for architecture governance and spec-driven delivery. It helps teams document architecture, specify observable behavior, and verify changes, with dedicated skills for code maintainability, security, and runtime AI. The skills guide the work, the target repository's controls enforce approved rules, and the bundled templates are optional.
+As a project grows, it gets harder to remember why things were built a certain way, where a new feature belongs, and what needs checking before a change is ready.
+
+Neuromancer is a collection of Codex skills that helps you work through those questions. Give Codex an outcome, and `neuromancer-deliver` coordinates the work from understanding the change through implementation and verification, within the scope and authority you've given it. It selects the skills the work needs and carries their results forward. You can also start with a specific question: which parts of this code are hardest to change, what does this feature affect, or where did the last session leave off?
+
+For a solo developer, that means keeping decisions and progress somewhere you and Codex can return to. For a team, those same records give contributors a shared understanding of the architecture, responsibilities, and reviews a change needs.
+
+Neuromancer works with your project's existing tools and approval process. The skills guide Codex, while checks in your repository enforce the rules you adopt. Bundled templates help when you need a starting point.
 
 ## Get started
 
-- **Install the full package from GitHub.** In Codex, invoke `$skill-installer` with the GitHub URL for the Neuromancer repository. It installs to your Codex user skills directory, which defaults to `~/.codex/skills`. Include a branch or tag if needed.
+### Install the skills
 
-  > `$skill-installer` Install the full Neuromancer package from `https://github.com/kiebor81/neuromancer`. Find every `neuromancer-*` directory under `skills/` that contains a `SKILL.md` and pass the individual directories to `--path` in one installer run.
+To install the full collection, paste this into Codex:
 
-- **Install in one repository from a local checkout.** Copy each `neuromancer-*` directory from [`skills/`](skills/) into `.agents/skills/` in the target repository. Keep each `SKILL.md` with its `references/` directory. For example, the adoption skill should be at `.agents/skills/neuromancer-adopt/SKILL.md`.
+> `$skill-installer` Install the full Neuromancer package from `https://github.com/kiebor81/neuromancer`. Find every `neuromancer-*` directory under `skills/` that contains a `SKILL.md` and pass the individual directories to `--path` in one installer run.
 
-After installing, open the target repository in Codex and invoke `$neuromancer-adopt`. Use `$` to find an installed skill or `/skills` to browse the list. [Codex skills guide](https://learn.chatgpt.com/docs/build-skills)
+The installer puts the skills in your Codex user skills directory, which defaults to `~/.codex/skills`. You can ask for a particular branch or tag if needed.
 
-> `$neuromancer-adopt` Establish architecture governance for this repository using its existing tooling and approval gates.
+If you'd prefer to keep the skills in one project, copy each `neuromancer-*` directory from [`skills/`](skills/) into that project's `.agents/skills/` directory. Keep each `SKILL.md` with its `references/` directory. For example, the adoption skill should be at `.agents/skills/neuromancer-adopt/SKILL.md`.
 
-Adoption reuses or drafts an architecture contract. It records boundaries, ownership, and approved invariants, marks unresolved choices as proposed, and identifies where validation and approval evidence lives.
+### Give Codex some project context
 
-### Example prompts
+Open your project in Codex and start with:
 
-| Intent | Prompt |
+> `$neuromancer-adopt` Look at how this project is organized and help me document its architecture, important rules, and existing checks. Build on the tools and conventions already here.
+
+This creates or updates an **architecture contract**: a record of how the project fits together, who owns what, and which rules changes must respect. It also identifies existing problems, open decisions, and the checks and approvals your project needs. Your project's rules determine which decisions need approval; recording a stage's results doesn't itself create a human checkpoint.
+
+You can find installed skills by typing `$`, or browse them with `/skills`. See the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills) for more about using skills.
+
+## What would you like to work on?
+
+Start with the question you have. These prompts are examples you can adapt to your project.
+
+| You want to… | Try asking Codex… |
 | --- | --- |
-| Draft a feature | `$neuromancer-deliver` Draft the spec and implementation plan for [feature]. Stop after planning. |
-| Execute approved work | `$neuromancer-deliver` Implement the approved slices for [feature] and verify the applicable gates. |
-| Resume delivery | `$neuromancer-deliver` Resume [feature]. Recheck approvals, dependencies, and saved evidence, then continue from the earliest affected or incomplete stage. |
-| Audit controls | `$neuromancer-audit` Report control drift and gaps in evidence for [scope]. |
-| Assess maintainability | `$neuromancer-code-hygiene` Return ranked maintainability findings for [scope]. |
-| Review a candidate | `$neuromancer-review` Assess [change or release candidate] against its approved scope and applicable gates. |
-| Check progress | `$neuromancer-status` Report verified progress, ready work, and blockers for [feature or release]. |
+| Deliver a feature | `$neuromancer-deliver` Build [feature], from requirements through implementation and verification. Continue through the stages within the agreed scope and existing authority. Surface decisions that need my input and keep independent work moving. |
+| Think through a feature | `$neuromancer-deliver` Help me turn [idea] into a spec and implementation plan. Stop before implementation. |
+| Build a planned feature | `$neuromancer-deliver` Implement the approved plan for [feature] and run the checks it needs. |
+| Pick up where you left off | `$neuromancer-deliver` Resume [feature] from the saved records. Check what's still valid and continue the work that's ready. |
+| Understand difficult code | `$neuromancer-code-hygiene` Assess [area] and explain which maintainability problems matter most, with examples from the code. |
+| Review a change | `$neuromancer-review` Review [change] against the agreed requirements and architecture. Explain any problems and what still needs checking. |
+| Check the project's rules | `$neuromancer-audit` Check whether [area] follows our agreed rules and whether the checks still cover them. Report your findings without changing files. |
+| Find out where things stand | `$neuromancer-status` What's complete, what's ready to work on, and what's blocked for [feature or release]? |
 
-## Skills
+## How the skills work together
 
-| Skill | What it does |
-| --- | --- |
-| [`neuromancer-adopt`](skills/neuromancer-adopt/SKILL.md) | Examines a new or existing repository, documents its boundaries and invariants in an architecture contract, and records any existing violations. Integrates governance with existing tooling and agent instructions. |
-| [`neuromancer-audit`](skills/neuromancer-audit/SKILL.md) | Runs a read-only assessment of effective controls, exceptions, and evidence across a governed scope, including between releases. |
-| [`neuromancer-recognize-patterns`](skills/neuromancer-recognize-patterns/SKILL.md) | Identifies patterns and paradigms from code and runtime evidence, documents where they apply, and checks for drift against approved decisions. |
-| [`neuromancer-evaluate-patterns`](skills/neuromancer-evaluate-patterns/SKILL.md) | Guides greenfield and redesign discussions, compares alternatives against project constraints, and records the rationale and proposed rules. |
-| [`neuromancer-deliver`](skills/neuromancer-deliver/SKILL.md) | Prepares, executes, or resumes a feature through the stages it needs. Sequences dependent features and observes the project's approval gates. |
-| [`neuromancer-discover`](skills/neuromancer-discover/SKILL.md) | Clarifies feature scope, checks which specs already cover it, and routes each slice to requirements, design, or implementation. |
-| [`neuromancer-code-hygiene`](skills/neuromancer-code-hygiene/SKILL.md) | Assesses maintainability in a read-only pass and proposes verifiable refactors when asked to plan them. |
-| [`neuromancer-specify`](skills/neuromancer-specify/SKILL.md) | Uses Easy Approach to Requirements Syntax (EARS) to define observable behavior, with stable references and a way to verify each criterion. |
-| [`neuromancer-design`](skills/neuromancer-design/SKILL.md) | Designs changes to module boundaries, dependencies, state ownership, and extension paths. Links material decisions to requirements and invariant checks. |
-| [`neuromancer-threat-model`](skills/neuromancer-threat-model/SKILL.md) | Traces security-sensitive changes to affected trust boundaries, proposed controls, owners, and verification. |
-| [`neuromancer-define-agency`](skills/neuromancer-define-agency/SKILL.md) | Records delegated authority, approval limits, and human accountability for a product agent. |
-| [`neuromancer-design-ai-controls`](skills/neuromancer-design-ai-controls/SKILL.md) | Designs AI data, tool, and policy controls with enforcement points, owners, and verification evidence. |
-| [`neuromancer-assure-ai`](skills/neuromancer-assure-ai/SKILL.md) | Links model quality, failure handling, and agent authority tests to versioned evaluation and release evidence. |
-| [`neuromancer-document`](skills/neuromancer-document/SKILL.md) | Builds, updates, and audits architecture views and design collateral. Uses ArchiMate semantics and prefers PlantUML, with Mermaid as a fallback. |
-| [`neuromancer-plan`](skills/neuromancer-plan/SKILL.md) | Sequences tasks by prerequisite and ownership, maps them to requirements and invariants, and defines the evidence needed for completion. |
-| [`neuromancer-implement`](skills/neuromancer-implement/SKILL.md) | Builds or refactors features within approved boundaries, using supported APIs and extension paths. Runs relevant behavioral and architecture checks. |
-| [`neuromancer-debug`](skills/neuromancer-debug/SKILL.md) | Reproduces a failed check or runtime error, locates the responsible boundary, and identifies a supported fix. |
-| [`neuromancer-review`](skills/neuromancer-review/SKILL.md) | Compares a change or release candidate against its approved contract and applicable specifications, runs relevant checks, and reports violations, exception status, and gaps in evidence. |
-| [`neuromancer-status`](skills/neuromancer-status/SKILL.md) | Reads existing records to report verified milestones, ready work, blockers, and revalidation needs for a feature, roadmap, project, or release. |
-| [`neuromancer-enforce`](skills/neuromancer-enforce/SKILL.md) | Turns approved invariants into native constraints or fitness checks, proves they accept compliant changes and reject violations, and integrates them into mandatory validation. |
-| [`neuromancer-evolve`](skills/neuromancer-evolve/SKILL.md) | Investigates recurring violations and improves the structure, APIs, scaffolding, or checks that can prevent them. Verifies that the supported path still works. |
-| [`neuromancer-exception`](skills/neuromancer-exception/SKILL.md) | Records a proposed deviation with its exact scope, risks, owner, and expiry or review date. Requires independent approval before applying it. |
+`neuromancer-deliver` is the orchestration skill. For an end-to-end request, it tells Codex to continue through the applicable stages within the authorized scope. You can describe the outcome once and let Codex select and use the individual skills as the work progresses.
 
-## Feature workflow
+If the idea is still taking shape, discovery clarifies the scope. Requirements describe what the feature should do and how you'll know it works. Design handles open architecture decisions, and planning puts dependent work in order. These are stages Codex works through; your project's approval rules determine where a decision needs someone else's input.
 
-`neuromancer-deliver` selects the stages the change needs. Route new or changed observable behavior through `neuromancer-specify`, open architecture decisions through `neuromancer-design`, and work that needs sequencing through `neuromancer-plan`. An understood, bounded change that preserves agreed behavior, architecture, and trust boundaries can go straight to `neuromancer-implement`. Route material refactors or changes with unclear safe scope through `neuromancer-code-hygiene`, and material security-sensitive changes through `neuromancer-threat-model`.
+### Choosing the route
 
-Drafts can use proposed designs while execution awaits any required approval. When `neuromancer-review` applies, save its disposition and evidence for the reviewed revision so `neuromancer-status` and resumed delivery can use it.
-
-For authorized parallel work, verify the combined candidate before closing shared work. For a release or promotion, track the candidate, target, authority, and recovery evidence. [Parallel work](skills/neuromancer-deliver/references/parallel-work.md) · [Release readiness](skills/neuromancer-plan/references/release-readiness.md)
-
-### Common feature routes
+The change determines which stages are useful. New behavior needs requirements; an understood fix that preserves behavior and agreed boundaries can go straight to implementation. You can also call an individual skill when you only want that stage.
 
 ```mermaid
 flowchart TD
-    Deliver --> Discover
-    Discover -->|New or changed behavior| Specify
-    Discover -->|Open architecture decision| Design
+    Deliver["Deliver: coordinate the work"] --> Discover["Discover: understand the change"]
+    Discover -->|New or changed behavior| Specify["Specify: describe what it should do"]
+    Discover -->|Open architecture decision| Design["Design: decide how it fits"]
+    Discover -->|Understood fix within agreed boundaries| Implement["Implement and verify"]
     Specify -->|Open architecture decision| Design
-    Specify -->|Sequencing needed| Plan
-    Design -->|Sequencing needed| Plan
-    Specify -->|Small change with clear criteria and approved boundaries| Implement
-    Design -->|Bounded and approved| Implement
-    Plan -->|Ready to execute| Implement
-    Implement -->|When required| Review
-    Discover -->|Understood, bounded, and preserves behavior and boundaries| Implement
+    Specify -->|Needs sequencing| Plan["Plan: order the work"]
+    Specify -->|Small change ready to build| Implement
+    Design -->|Needs sequencing| Plan
+    Design -->|Bounded change ready to build| Implement
+    Plan -->|Prerequisites satisfied| Implement
+    Implement -->|When required| Review["Review: assess the result"]
 ```
 
-## Code hygiene and refactors
+### Keeping the work moving
 
-Use `neuromancer-code-hygiene` to assess difficult code, establish a brownfield maintainability baseline, or investigate recurring change friction. It traces evidence to ranked findings and proposes verifiable refactor slices when planning is requested. For broad or repeat assessments, use the optional scorecard with comparable scope, coverage, and weights. Use `neuromancer-specify` for proposed behavior changes, `neuromancer-design` for proposed boundary or ownership changes, and `neuromancer-threat-model` for material trust-boundary changes.
+The delivery and implementation skills tell Codex to continue with ready work, use `neuromancer-debug` when a check fails, and keep independent work moving when one part is blocked. Within an authorized fix, debugging leads back to implementation and another check. Saved decisions and results give a later session the context to resume from the earliest stage affected by a change.
 
 ```mermaid
 flowchart TD
-    Entry["Discover, Adopt, Audit, or Evolve"] --> Hygiene["Code Hygiene"]
-    Hygiene -->|Report only| Findings["Return ranked findings"]
-    Hygiene -->|Refactor plan within approved boundaries| Plan
-    Hygiene -->|Plan needs new criteria or decisions| Decisions["Draft applicable requirements, design, and controls"] --> Plan
-    Plan -->|Ready to execute| Implement
-    Implement -->|When required| Review
+    Ready["Select the next ready task or stage"] --> Work["Run the relevant skill"]
+    Work --> Check["Check the results and prerequisites"]
+    Check -->|Correction within scope| Debug["Diagnose and fix"]
+    Debug --> Check
+    Check -->|Stage complete| Save["Save results and evidence"]
+    Save -->|More work ready| Ready
+    Save -->|Requested scope complete| Done["Report the outcome"]
+    Work -->|Missing decision, authority, or external prerequisite| Blocked["Record the affected work as blocked"]
+    Blocked -->|Independent work is ready| Ready
+    Blocked -->|External input is needed| Input["Surface the blocker to its owner"]
+    Input -->|Prerequisite resolved| Ready
 ```
 
-## Architecture governance
+Many checks are work Codex can perform itself: running tests, checking requirements coverage, updating documentation, and recording evidence. Human input matters where a material choice remains unresolved, authority is missing, or the project requires a human decision or review. A required approval still has to cover the affected work. Drafting and independently authorized work can continue while that approval is pending.
 
-In a brownfield scope, `neuromancer-recognize-patterns` traces current architecture and records observed evidence alongside approved intent. For a greenfield scope or open architecture decision, `neuromancer-evaluate-patterns` supports discussion and `neuromancer-design` records the decision and its rationale. The contract can carry a proposed baseline while approvals are pending. It records supported extension paths and links approved invariants to the decisions they govern. `neuromancer-enforce` checks those invariants with the repository's tooling.
+This coordination happens through Codex following the skills in a session, with project records supporting later resumption. Codex's permissions and other applicable instructions still govern what it can do.
+
+The [feature workflow](skills/neuromancer-deliver/references/feature-workflow.md) explains stage handoffs, dependencies, and resumption in detail.
+
+## Working on your own or with a team
+
+On your own, the project records help you revisit a decision, check an assumption, or return to unfinished work. Adoption identifies who can approve decisions and which checks apply, using the project's existing rules.
+
+With a team, those records also help contributors see which parts they own, why a boundary exists, and what reviewers need to assess a change. Neuromancer keeps proposed decisions separate from approved ones and links approvals to the work they cover. Where independent approval is required, that requirement still applies; the agent cannot approve its own material exception.
+
+For concurrent work, the combined changes need checking before shared work is marked complete. Release preparation also records the version being released, its destination, who can authorize it, and how to recover if something goes wrong. See the guidance on [parallel work](skills/neuromancer-deliver/references/parallel-work.md) and [release readiness](skills/neuromancer-plan/references/release-readiness.md).
+
+## Understanding and improving an existing project
+
+If you're working in an unfamiliar codebase, `neuromancer-recognize-patterns` helps explain the patterns already present and how they compare with documented decisions. If you're starting something new or reconsidering a design, `neuromancer-evaluate-patterns` helps compare approaches against your project's needs.
+
+When code has become difficult to change, `neuromancer-code-hygiene` gives you a ranked assessment with evidence from the code, without changing source files. It can help plan refactors when you ask. An optional scorecard supports comparisons across repeated assessments, provided you keep the scope and scoring consistent.
+
+`neuromancer-enforce` helps turn agreed architecture rules into checks in your project's tooling. When the same problems keep coming back, `neuromancer-evolve` investigates what could change in the structure, APIs, or checks to prevent them. If a rule needs an exception, `neuromancer-exception` records the reason, risks, owner, and review date for independent approval.
+
+### From understanding the architecture to checking it
 
 ```mermaid
 flowchart TD
-    Adopt -->|Existing implementation| Recognize["Recognize patterns"]
-    Adopt -->|Open architecture choice| Evaluate["Evaluate patterns"]
-    Recognize -->|Observed evidence| Contract["Architecture contract"]
-    Evaluate -->|Proposed choice| Design
+    Adopt["Adopt: establish project context"] -->|Existing code| Recognize["Recognize patterns"]
+    Adopt -->|Open architecture choice| Evaluate["Evaluate approaches"]
+    Recognize -->|Observed structure| Contract["Architecture contract"]
+    Evaluate --> Design["Design: record the decision"]
     Design -->|Proposed or approved decision| Contract
-    Contract -->|Approved boundaries| Implement
-    Implement -->|When required| Review
-    Contract -->|Approved invariants| Enforce
+    Contract -->|Approved boundaries| Implement["Implement"]
+    Contract -->|Approved rules| Enforce["Enforce with project checks"]
+    Implement -->|When required| Review["Review"]
     Enforce -->|Check results| Review
 ```
 
-Recurring violations feed into `neuromancer-evolve`. Use `neuromancer-exception` to document and seek approval for a proposed deviation.
-
-## Security and audit
-
-`neuromancer-discover` routes material security-sensitive changes through `neuromancer-threat-model`. `neuromancer-design` records the trust boundaries and proposed controls, and `neuromancer-enforce` verifies approved rules. `neuromancer-audit` compares effective controls with approved intent in a read-only assessment that can run between releases.
-
-## AI and agentic features
-
-For product AI or an integrated agent at runtime, `neuromancer-discover` identifies which workflows, decisions, data, and tools the feature affects. `neuromancer-define-agency` records delegated authority where it applies. `neuromancer-design-ai-controls` adds the relevant runtime boundaries and policy rules. `neuromancer-assure-ai` ties evaluation evidence to the tested configuration. `neuromancer-review` uses those records to verify the requested release scope when formal review applies.
-
-`neuromancer-plan` uses the operations guidance for pilots, production, and authority expansion. Teams using TOGAF can map evidence to their existing ADM records. [AI operations guidance](skills/neuromancer-plan/references/ai-operations.md) · [TOGAF ADM crosswalk](skills/neuromancer-deliver/references/togaf-ai-crosswalk.md)
-
-## Architecture documentation
-
-`neuromancer-adopt` inventories the architecture views and establishes the baseline. `neuromancer-design` and `neuromancer-plan` identify which documentation a material change affects. `neuromancer-implement` updates the source views alongside the change, and `neuromancer-review` checks rendering, ArchiMate semantics, and agreement with the approved design and implementation. Missing or stale required documentation blocks closure unless a current exception explicitly waives the requirement.
-
-Use `neuromancer-document` for on-demand audits and updates. It prefers editable PlantUML (`.puml`) views where supported and falls back to typed Mermaid labels. Each view links to the applicable decisions and repository evidence. [Example views in both formats](skills/neuromancer-document/references/archimate-views.md)
-
-## How enforcement is verified
-
-Native and formal-review closure use the same evidence rules for applicable gates. A negative fixture must exercise the intended rule and show its rejection through the native validation entry point. [Verification and closure](skills/neuromancer-review/references/verification.md)
+### From difficult code to a verified refactor
 
 ```mermaid
 flowchart TD
-    Rule["Approved invariant"] --> Mechanism{"Can it be enforced automatically?"}
-    Mechanism -->|Yes| Fixture["Show the compliant case passes and the intended rule rejects the violation"]
-    Fixture --> Validation["Integrate with mandatory validation"]
-    Validation --> Failure["Verify the rejection propagates through native validation"]
-    Mechanism -->|No| Manual["Document the gap for manual review"]
+    Context["Discovery, adoption, audit, or recurring problems"] --> Hygiene["Code hygiene: assess the code"]
+    Hygiene -->|Assessment only| Findings["Ranked findings with evidence"]
+    Hygiene -->|Refactor planning requested| Scope["Identify behavior and boundaries to preserve"]
+    Scope -->|New behavior or architecture decision needed| Decisions["Specify or design the change"]
+    Scope -->|Within agreed boundaries| Plan["Plan verifiable increments"]
+    Decisions --> Plan
+    Plan -->|Ready work| Implement["Refactor and verify preservation"]
+    Implement -->|When required| Review["Review against the original findings"]
 ```
+
+## Security and AI features
+
+For changes involving identity, permissions, sensitive data, or external systems, `neuromancer-threat-model` helps you work through what could go wrong and how to address it. `neuromancer-audit` checks whether the controls you have match what you agreed, including between releases.
+
+If your product includes AI or an agent, three skills cover additional questions:
+
+- **What is it allowed to do?** `neuromancer-define-agency` records delegated authority, approval limits, and human accountability.
+- **How are those limits enforced?** `neuromancer-design-ai-controls` helps design boundaries around data, tools, and policy.
+- **How will you know it's ready?** `neuromancer-assure-ai` connects evaluation scenarios, quality thresholds, and failure handling to the version and configuration being tested.
+
+These skills address AI in the product you're building. The [AI operations guidance](skills/neuromancer-plan/references/ai-operations.md) covers pilots, production, and expanding an agent's authority. Teams using TOGAF can also use the [ADM crosswalk](skills/neuromancer-deliver/references/togaf-ai-crosswalk.md) to connect this work to existing architecture records.
+
+## Keeping architecture documentation useful
+
+`neuromancer-document` helps create, update, and audit the views that explain your system. Adoption starts by finding what's already there. As the project changes, the design, implementation, and review skills help keep the affected views aligned with the code and agreed decisions.
+
+Views use ArchiMate semantics and prefer editable PlantUML sources, with Mermaid as a fallback. You can browse [examples in both formats](skills/neuromancer-document/references/archimate-views.md).
+
+When your project requires particular documentation, missing or stale views remain unfinished work unless a current, approved exception explicitly waives that requirement.
+
+## Checking that the rules work
+
+A successful build is one part of checking a change. For an architecture rule, you also need to know that the check catches the problem it's meant to prevent.
+
+Neuromancer's verification guidance calls for a compliant example that passes and a deliberately invalid example that fails for the intended reason. The failure must reach the project's normal validation command so it can actually block an invalid change. Rules that cannot be checked automatically are recorded for manual review.
+
+The same evidence requirements apply to the relevant checks whether work closes through the project's normal validation or a formal review. See [verification and closure](skills/neuromancer-review/references/verification.md) for the full guidance.
+
+```mermaid
+flowchart TD
+    Rule["Agreed architecture rule"] --> Automatic{"Can it be checked automatically?"}
+    Automatic -->|Yes| Fixtures["Show a valid example passes and a violation fails"]
+    Fixtures --> Validation["Run through normal project validation"]
+    Validation --> Rejection["Verify the intended failure blocks the invalid change"]
+    Automatic -->|No| Manual["Record the required manual review"]
+```
+
+## Skill reference
+
+### Getting oriented and making decisions
+
+| Skill | What it helps you do |
+| --- | --- |
+| [`neuromancer-adopt`](skills/neuromancer-adopt/SKILL.md) | Establish the project's architecture records, responsibilities, and rules using its existing tools. |
+| [`neuromancer-discover`](skills/neuromancer-discover/SKILL.md) | Clarify a feature's scope, find related specs, and work out what needs attention next. |
+| [`neuromancer-recognize-patterns`](skills/neuromancer-recognize-patterns/SKILL.md) | Understand the patterns in existing code and compare them with documented decisions. |
+| [`neuromancer-evaluate-patterns`](skills/neuromancer-evaluate-patterns/SKILL.md) | Compare architecture approaches for a new project or a design you're reconsidering. |
+| [`neuromancer-code-hygiene`](skills/neuromancer-code-hygiene/SKILL.md) | Identify the maintainability problems that matter most and, when asked, plan refactors you can verify. |
+| [`neuromancer-design`](skills/neuromancer-design/SKILL.md) | Decide how a change fits into the project's structure, dependencies, and ownership. |
+| [`neuromancer-document`](skills/neuromancer-document/SKILL.md) | Create and maintain architecture views that agree with the design and implementation. |
+
+### Planning, building, and reviewing
+
+| Skill | What it helps you do |
+| --- | --- |
+| [`neuromancer-deliver`](skills/neuromancer-deliver/SKILL.md) | Prepare, carry out, or resume a feature through the stages it needs. |
+| [`neuromancer-specify`](skills/neuromancer-specify/SKILL.md) | Write requirements with clear, testable behavior using Easy Approach to Requirements Syntax (EARS). |
+| [`neuromancer-plan`](skills/neuromancer-plan/SKILL.md) | Order the work by dependencies, identify owners, and define how completion will be checked. |
+| [`neuromancer-implement`](skills/neuromancer-implement/SKILL.md) | Build or refactor within the agreed architecture and run the relevant checks. |
+| [`neuromancer-debug`](skills/neuromancer-debug/SKILL.md) | Reproduce a failure, find its cause, and identify a fix that respects the project's boundaries. |
+| [`neuromancer-review`](skills/neuromancer-review/SKILL.md) | Assess a change against agreed requirements, architecture, and checks, with evidence for the outcome. |
+| [`neuromancer-status`](skills/neuromancer-status/SKILL.md) | Find verified progress, ready work, and blockers in the project's existing records. |
+
+### Protecting the project as it grows
+
+| Skill | What it helps you do |
+| --- | --- |
+| [`neuromancer-threat-model`](skills/neuromancer-threat-model/SKILL.md) | Identify security threats and connect them to controls, owners, and verification. |
+| [`neuromancer-define-agency`](skills/neuromancer-define-agency/SKILL.md) | Define what a product agent may do, when it needs approval, and who is accountable. |
+| [`neuromancer-design-ai-controls`](skills/neuromancer-design-ai-controls/SKILL.md) | Design controls for AI data access, tools, and policy requirements. |
+| [`neuromancer-assure-ai`](skills/neuromancer-assure-ai/SKILL.md) | Connect AI quality, failure handling, and authority tests to evaluation and release evidence. |
+| [`neuromancer-audit`](skills/neuromancer-audit/SKILL.md) | Assess existing controls, exceptions, and supporting evidence without changing files. |
+| [`neuromancer-enforce`](skills/neuromancer-enforce/SKILL.md) | Turn approved rules into checks that accept valid changes and reject violations. |
+| [`neuromancer-evolve`](skills/neuromancer-evolve/SKILL.md) | Investigate recurring problems and improve the structure or checks that could prevent them. |
+| [`neuromancer-exception`](skills/neuromancer-exception/SKILL.md) | Document a proposed exception, its risks and review date, and seek independent approval. |
 
 ## License
 
