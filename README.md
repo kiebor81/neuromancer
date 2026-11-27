@@ -40,7 +40,7 @@ This creates or updates an **architecture contract**: a record of how the projec
 
 #### Starting a new project
 
-Adoption also works before there's any code. It helps establish the initial architecture contract from your goals and constraints. Where architecture choices are open, it can bring in `neuromancer-evaluate-patterns` to compare approaches and `neuromancer-design` to record the proposed design. If you only want to work out those foundations, start with `neuromancer-adopt` and describe the project you have in mind.
+Adoption also works in an empty repo. It helps establish the initial architecture contract from your goals and constraints. Where architecture choices are open, it can bring in `neuromancer-evaluate-patterns` to compare approaches and `neuromancer-design` to record the proposed design. If you only want to work out those foundations, start with `neuromancer-adopt` and describe the project you have in mind.
 
 When you're ready to take an idea through to a first working feature, start with `neuromancer-deliver`. It brings in adoption when project context needs establishing, then coordinates the requirements, design, planning, implementation, and checks the work needs. You can give it that outcome in one request:
 
@@ -69,11 +69,11 @@ Start with the question you have. These prompts are examples you can adapt to yo
 
 `neuromancer-deliver` is the orchestration skill. For an end-to-end request, it tells the agent to continue through the applicable stages within the authorized scope. You can describe the outcome once and let the agent select and use the individual skills as the work progresses.
 
-If the idea is still taking shape, discovery clarifies the scope. Requirements describe what the feature should do and how you'll know it works. Design handles open architecture decisions, and planning puts dependent work in order. These are stages the agent works through; your project's approval rules determine where a decision needs someone else's input.
+If the idea is still taking shape, discovery clarifies the scope. Requirements describe what the feature should do and how you'll know it works. Design handles open architecture decisions, and planning puts dependent work in order. These are stages the agent works through; your project's approval rules determine where a decision needs input.
 
 ### Choosing the route
 
-The change determines which stages are useful. New behavior needs requirements; an understood fix that preserves behavior and agreed boundaries can go straight to implementation. You can also call an individual skill when you only want that stage.
+The change determines which stages are useful. New behavior needs requirements; an understood fix that preserves behavior and boundaries can go straight to implementation. You can also call an individual skill when you only want that stage.
 
 ```mermaid
 flowchart TD
@@ -94,7 +94,7 @@ flowchart TD
 
 ### Keeping the work moving
 
-The delivery and implementation skills tell the agent to continue with ready work, use `neuromancer-debug` when a check fails, and keep independent work moving when one part is blocked. Within an authorized fix, debugging leads back to implementation and another check. Saved decisions and results give a later session the context to resume from the earliest stage affected by a change, including when you switch agents.
+The delivery and implementation skills tell the agent to continue with ready work, use `neuromancer-debug` when a check fails, and keep independent work moving when one part is blocked. Within an authorized fix, debugging leads back to implementation and another check. Saved decisions and results give a later session the context to resume from the earliest stage affected.
 
 ```mermaid
 flowchart TD
@@ -111,7 +111,7 @@ flowchart TD
     Input -->|Prerequisite resolved| Ready
 ```
 
-Many checks are work the agent can perform itself: running tests, checking requirements coverage, updating documentation, and recording evidence. Human input matters where a material choice remains unresolved, authority is missing, or the project requires a human decision or review. A required approval still has to cover the affected work. Drafting and independently authorized work can continue while that approval is pending.
+Many checks are work the agent can perform itself: running tests, checking requirements coverage, updating documentation, and recording evidence. Human input matters where a choice remains unresolved, authority is missing, or the project requires a decision or review.
 
 The agent's permissions, tools, and other applicable instructions still govern what it can do. Parallel work uses the host's delegation capabilities when available and authorized; work that can safely run sequentially can proceed in the same session.
 
@@ -119,7 +119,7 @@ The [feature workflow](skills/neuromancer-deliver/references/feature-workflow.md
 
 ## Working on your own or with a team
 
-On your own, the project records help you revisit a decision, check an assumption, or return to unfinished work. Adoption identifies who can approve decisions and which checks apply, using the project's existing rules.
+On your own, the project records help you revisit a decision, check an assumption, or return to unfinished work. Adoption identifies who can approve decisions and which checks apply, using the project's existing rules. Or helps you create them when missing.
 
 With a team, those records also help contributors see which parts they own, why a boundary exists, and what reviewers need to assess a change. Neuromancer keeps proposed decisions separate from approved ones and links approvals to the work they cover. Where independent approval is required, that requirement still applies; the agent cannot approve its own material exception.
 
@@ -129,9 +129,9 @@ For concurrent work, the combined changes need checking before shared work is ma
 
 If you're working in an unfamiliar codebase, `neuromancer-recognize-patterns` helps explain the patterns already present and how they compare with documented decisions. If you're starting something new or reconsidering a design, `neuromancer-evaluate-patterns` helps compare approaches against your project's needs.
 
-When code has become difficult to change, `neuromancer-code-hygiene` gives you a ranked assessment with evidence. It can help plan refactors when you ask. An optional scorecard supports comparisons across repeated assessments, provided you keep the scope and scoring consistent.
+When code has become difficult to change or has notable smells, `neuromancer-code-hygiene` gives you a ranked assessment with evidence. It can help plan refactors when you ask, and an optional scorecard supports comparisons across repeated assessments.
 
-`neuromancer-enforce` helps turn agreed architecture rules into checks in your project's tooling. When the same problems keep coming back, `neuromancer-evolve` investigates what could change in the structure, APIs, or checks to prevent them. If a rule needs an exception, `neuromancer-exception` records the reason, risks, owner, and review date for independent approval.
+`neuromancer-enforce` helps turn agreed architecture rules into checks in your project's tooling. When the same problems keep coming back, `neuromancer-evolve` investigates what could change in the structure, APIs, or tests to prevent them. If a rule needs an exception, `neuromancer-exception` records the reason, risks, owner, and review date for independent approval.
 
 ### From understanding the architecture to checking it
 
@@ -166,9 +166,9 @@ flowchart TD
 
 ## Security and AI features
 
-For changes involving identity, permissions, sensitive data, or external systems, `neuromancer-threat-model` helps you work through what could go wrong and how to address it. `neuromancer-audit` checks whether the controls you have match what you agreed, including between releases.
+For changes involving identity, permissions, sensitive data, or external systems, `neuromancer-threat-model` helps you work through what could go wrong and how to address it. `neuromancer-audit` checks whether the controls you have match what you agreed.
 
-If your product includes AI or an agent, three skills cover additional questions:
+If your product includes AI integration, remote reasoning, or an agent, three skills cover additional questions:
 
 - **What is it allowed to do?** `neuromancer-define-agency` records delegated authority, approval limits, and human accountability.
 - **How are those limits enforced?** `neuromancer-design-ai-controls` helps design boundaries around data, tools, and policy.
@@ -182,15 +182,15 @@ These skills address AI in the product you're building. The [AI operations guida
 
 Views use ArchiMate semantics and prefer editable PlantUML sources, with Mermaid as a fallback. You can browse [examples in both formats](skills/neuromancer-document/references/archimate-views.md).
 
-When your project requires particular documentation, missing or stale views remain unfinished work unless a current, approved exception explicitly waives that requirement.
+When your project requires particular documentation, missing or stale views are considered unfinished work unless an exception explicitly waives that requirement.
 
 ## Checking that the rules work
 
 A successful build is one part of checking a change. For an architecture rule, you also need to know that the check catches the problem it's meant to prevent.
 
-Neuromancer's verification guidance calls for a compliant example that passes *and* a deliberately invalid example that fails for the intended reason. The failure must reach the project's normal validation command so it can block an invalid change. Rules that cannot be checked automatically are recorded for manual review.
+Neuromancer's verification guidance calls for a compliant example that passes *and* a deliberately invalid example that fails for the intended reason. Rules that cannot be checked automatically are recorded for manual review.
 
-The same requirements apply to the relevant checks whether work closes through the project's normal validation or a formal review. See [verification and closure](skills/neuromancer-review/references/verification.md) for the full guidance.
+The same requirements apply whether work closes through the project's normal validation or a formal review. See [verification and closure](skills/neuromancer-review/references/verification.md) for the full guidance.
 
 ```mermaid
 flowchart TD
