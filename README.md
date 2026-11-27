@@ -133,7 +133,7 @@ When code has become difficult to change or has notable smells, `neuromancer-cod
 
 `neuromancer-enforce` helps turn agreed architecture rules into checks in your project's tooling. When the same problems keep coming back, `neuromancer-evolve` investigates what could change in the structure, APIs, or tests to prevent them. If a rule needs an exception, `neuromancer-exception` records the reason, risks, owner, and review date for independent approval.
 
-### From understanding the architecture to checking it
+### Understanding and enforcement
 
 ```mermaid
 flowchart TD
@@ -150,7 +150,7 @@ flowchart TD
 
 ---
 
-### From difficult code to a verified refactor
+### Refactoring and hygiene
 
 ```mermaid
 flowchart TD
@@ -192,7 +192,7 @@ Views use ArchiMate semantics and prefer editable PlantUML sources, with Mermaid
 
 When your project requires particular documentation, missing or stale views are considered unfinished work unless an exception explicitly waives that requirement.
 
-## Checking that the rules work
+## Verifying the rules work
 
 A successful build is one part of checking a change. For an architecture rule, you also need to know that the check catches the problem it's meant to prevent.
 
