@@ -2,9 +2,11 @@
 
 As a project grows, it gets harder to remember why things were built a certain way, where a new feature belongs, and what needs checking before a change is ready.
 
-Neuromancer is a collection of agent skills that helps you work through those questions. Give your coding agent an outcome, and `neuromancer-deliver` coordinates the work from understanding the change through implementation and verification, within the scope and authority you've given it. It selects the skills the work needs and carries their results forward. You can also start with a specific question: which parts of this code are hardest to change, what does this feature affect, or where did the last session leave off?
+Neuromancer is a collection of agent skills that helps you work through those questions. Give your coding agent an outcome, and `neuromancer-deliver` coordinates the work from understanding the change through implementation and verification. 
 
-For a solo developer, that means keeping decisions and progress somewhere you and your agent can return to. For a team, those same records give contributors a shared understanding of the architecture, responsibilities, and reviews a change needs, including when they use different agents.
+You can also start with a specific question: which parts of this code are hardest to change, what does this feature affect, or where did the last session leave off?
+
+For a solo developer, that means keeping decisions and progress somewhere you and your agent can return to. For a team, those same records give contributors a shared understanding of the architecture, responsibilities, and a history of decisions.
 
 Neuromancer works with Codex, Claude Code, and other coding agents that support the [Agent Skills format](https://agentskills.io/specification). The same skills work with your project's existing tools and approval process. The skills guide the agent, while checks in your repository enforce the rules you adopt. Bundled templates help when you need a starting point.
 
@@ -24,7 +26,7 @@ For example, in Claude Code the adoption skill should be at `.claude/skills/neur
 
 ### Give your agent some project context
 
-Your agent needs a working picture of what you're building: how the main components fit together, where data and responsibilities belong, and which constraints and design decisions guide the work. In an existing project, much of that picture comes from the code. In a new project, it starts with your goals, constraints, and the decisions still to be made.
+Your agent needs a working picture of what you're building: how the main components fit together, where data and responsibilities belong, and which constraints and design decisions guide the work. In an existing project, much of that picture comes from the code. In a new project, it starts with your goals, constraints, and the decisions yet to be made.
 
 Adoption establishes that shared context, building on code, documentation, tests, and tooling where they exist. It records what's already there and which decisions are proposed or agreed, so future tasks can build on the same understanding. That context carries forward when you return in a new session or hand work to another agent.
 
@@ -111,7 +113,7 @@ flowchart TD
 
 Many checks are work the agent can perform itself: running tests, checking requirements coverage, updating documentation, and recording evidence. Human input matters where a material choice remains unresolved, authority is missing, or the project requires a human decision or review. A required approval still has to cover the affected work. Drafting and independently authorized work can continue while that approval is pending.
 
-This coordination happens through your coding agent following the skills in a session, with project records supporting later resumption. The agent's permissions, tools, and other applicable instructions still govern what it can do. Parallel work uses the host's delegation capabilities when available and authorized; work that can safely run sequentially can proceed in the same session.
+The agent's permissions, tools, and other applicable instructions still govern what it can do. Parallel work uses the host's delegation capabilities when available and authorized; work that can safely run sequentially can proceed in the same session.
 
 The [feature workflow](skills/neuromancer-deliver/references/feature-workflow.md) explains stage handoffs, dependencies, and resumption in detail.
 
@@ -127,7 +129,7 @@ For concurrent work, the combined changes need checking before shared work is ma
 
 If you're working in an unfamiliar codebase, `neuromancer-recognize-patterns` helps explain the patterns already present and how they compare with documented decisions. If you're starting something new or reconsidering a design, `neuromancer-evaluate-patterns` helps compare approaches against your project's needs.
 
-When code has become difficult to change, `neuromancer-code-hygiene` gives you a ranked assessment with evidence from the code, without changing source files. It can help plan refactors when you ask. An optional scorecard supports comparisons across repeated assessments, provided you keep the scope and scoring consistent.
+When code has become difficult to change, `neuromancer-code-hygiene` gives you a ranked assessment with evidence. It can help plan refactors when you ask. An optional scorecard supports comparisons across repeated assessments, provided you keep the scope and scoring consistent.
 
 `neuromancer-enforce` helps turn agreed architecture rules into checks in your project's tooling. When the same problems keep coming back, `neuromancer-evolve` investigates what could change in the structure, APIs, or checks to prevent them. If a rule needs an exception, `neuromancer-exception` records the reason, risks, owner, and review date for independent approval.
 
@@ -176,7 +178,7 @@ These skills address AI in the product you're building. The [AI operations guida
 
 ## Keeping architecture documentation useful
 
-`neuromancer-document` helps create, update, and audit the views that explain your system. Adoption starts by finding what's already there. As the project changes, the design, implementation, and review skills help keep the affected views aligned with the code and agreed decisions.
+`neuromancer-document` helps create, update, and audit the views that explain your system. As the project changes, the design, implementation, and review skills help keep the affected views aligned with the code and agreed decisions.
 
 Views use ArchiMate semantics and prefer editable PlantUML sources, with Mermaid as a fallback. You can browse [examples in both formats](skills/neuromancer-document/references/archimate-views.md).
 
@@ -186,9 +188,9 @@ When your project requires particular documentation, missing or stale views rema
 
 A successful build is one part of checking a change. For an architecture rule, you also need to know that the check catches the problem it's meant to prevent.
 
-Neuromancer's verification guidance calls for a compliant example that passes and a deliberately invalid example that fails for the intended reason. The failure must reach the project's normal validation command so it can actually block an invalid change. Rules that cannot be checked automatically are recorded for manual review.
+Neuromancer's verification guidance calls for a compliant example that passes *and* a deliberately invalid example that fails for the intended reason. The failure must reach the project's normal validation command so it can block an invalid change. Rules that cannot be checked automatically are recorded for manual review.
 
-The same evidence requirements apply to the relevant checks whether work closes through the project's normal validation or a formal review. See [verification and closure](skills/neuromancer-review/references/verification.md) for the full guidance.
+The same requirements apply to the relevant checks whether work closes through the project's normal validation or a formal review. See [verification and closure](skills/neuromancer-review/references/verification.md) for the full guidance.
 
 ```mermaid
 flowchart TD
