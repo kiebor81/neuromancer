@@ -70,6 +70,8 @@ flowchart TD
     Implement -->|When required| Review["Review: assess the result"]
 ```
 
+---
+
 ### Keeping the work moving
 
 The delivery and implementation skills tell Codex to continue with ready work, use `neuromancer-debug` when a check fails, and keep independent work moving when one part is blocked. Within an authorized fix, debugging leads back to implementation and another check. Saved decisions and results give a later session the context to resume from the earliest stage affected by a change.
@@ -125,6 +127,8 @@ flowchart TD
     Implement -->|When required| Review["Review"]
     Enforce -->|Check results| Review
 ```
+
+---
 
 ### From difficult code to a verified refactor
 
