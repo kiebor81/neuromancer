@@ -61,6 +61,8 @@ Start with the question you have. These prompts are examples you can adapt to yo
 | Build a planned feature | Use `neuromancer-deliver` to implement the approved plan for [feature] and run the checks it needs. |
 | Pick up where you left off | Use `neuromancer-deliver` to resume [feature] from the saved records. Check what's still valid and continue the work that's ready. |
 | Understand difficult code | Use `neuromancer-code-hygiene` to assess [area] and explain which maintainability problems matter most, with examples from the code. |
+| Make the test suite easier to maintain | Use `neuromancer-test-hygiene` to assess [suite or area]. Explain which tests to keep, simplify, combine, replace, or retire, and what protection each proposal preserves. Report findings without changing files. |
+| Establish a test policy | Use `neuromancer-test-hygiene` to help us define proportionate testing and maintenance rules. Build on our existing guidance and explain when to add, reuse, consolidate, or retire tests. |
 | Review a change | Use `neuromancer-review` to review [change] against the agreed requirements and architecture. Explain any problems and what still needs checking. |
 | Check the project's rules | Use `neuromancer-audit` to check whether [area] follows our agreed rules and whether the checks still cover them. Report your findings without changing files. |
 | Find out where things stand | Use `neuromancer-status` to report what's complete, what's ready to work on, and what's blocked for [feature or release]. |
@@ -131,6 +133,12 @@ If you're working in an unfamiliar codebase, `neuromancer-recognize-patterns` he
 
 When code has become difficult to change or has notable smells, `neuromancer-code-hygiene` gives you a ranked assessment with evidence. It can help plan refactors when you ask, and an optional scorecard supports comparisons across repeated assessments.
 
+Test suites need maintenance too. `neuromancer-test-hygiene` helps you find brittle, redundant, obsolete, or expensive tests and decide what to do with them. It can propose clearer assertions, simpler fixtures, consolidation, replacement, or retirement. Each proposed reduction explains what protection remains or why the behavior no longer needs supporting. An old regression test can still be worth keeping; a smaller suite is useful when it is easier to maintain and still catches the failures that matter.
+
+The skill also helps establish a test policy in your existing project guidance: what evidence a change needs, when existing tests are enough, and how to handle retirement or quarantine. Adoption discovers that policy; planning, implementation, and review apply it to the affected work. There is no prescribed test count, coverage target, or test framework.
+
+Assessments are read-only by default. If you ask for cleanup, delivery can carry the findings through implementation and verification within the existing scope and authority. Ordinary changes need attention to the tests they affect; they do not trigger a whole-suite audit or an extra approval checkpoint.
+
 `neuromancer-enforce` helps turn agreed architecture rules into checks in your project's tooling. When the same problems keep coming back, `neuromancer-evolve` investigates what could change in the structure, APIs, or tests to prevent them. If a rule needs an exception, `neuromancer-exception` records the reason, risks, owner, and review date for independent approval.
 
 ### Understanding and enforcement
@@ -154,13 +162,18 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Context["Discovery, adoption, audit, or recurring problems"] --> Hygiene["Code hygiene: assess the code"]
+    Context["Discovery, adoption, audit, or recurring problems"] -->|Code concerns| Hygiene["Code hygiene: assess the code"]
+    Context -->|Suite concerns| TestHygiene["Test hygiene: assess useful protection and cost"]
+    Policy["Project test policy"] --> TestHygiene
     Hygiene -->|Assessment only| Findings["Ranked findings with evidence"]
-    Hygiene -->|Refactor planning requested| Scope["Identify behavior and boundaries to preserve"]
+    TestHygiene -->|Assessment only| Findings
+    Hygiene -->|Refactor planning requested| Scope["Identify behavior, boundaries, and test protection to preserve"]
+    TestHygiene -->|Cleanup requested| Scope
     Scope -->|New behavior or architecture decision needed| Decisions["Specify or design the change"]
-    Scope -->|Within agreed boundaries| Plan["Plan verifiable increments"]
+    Scope -->|Needs sequencing within agreed boundaries| Plan["Plan verifiable increments"]
+    Scope -->|Bounded change ready to implement| Implement
     Decisions --> Plan
-    Plan -->|Ready work| Implement["Refactor and verify preservation"]
+    Plan -->|Ready work| Implement["Refactor or tidy tests and verify retained protection"]
     Implement -->|When required| Review["Review against the original findings"]
 ```
 
@@ -220,6 +233,7 @@ flowchart TD
 | [`neuromancer-recognize-patterns`](skills/neuromancer-recognize-patterns/SKILL.md) | Understand the patterns in existing code and compare them with documented decisions. |
 | [`neuromancer-evaluate-patterns`](skills/neuromancer-evaluate-patterns/SKILL.md) | Compare architecture approaches for a new project or a design you're reconsidering. |
 | [`neuromancer-code-hygiene`](skills/neuromancer-code-hygiene/SKILL.md) | Identify the maintainability problems that matter most and, when asked, plan refactors you can verify. |
+| [`neuromancer-test-hygiene`](skills/neuromancer-test-hygiene/SKILL.md) | Assess test usefulness and maintenance cost, propose consolidation or retirement, and establish proportionate test policy. |
 | [`neuromancer-design`](skills/neuromancer-design/SKILL.md) | Decide how a change fits into the project's structure, dependencies, and ownership. |
 | [`neuromancer-document`](skills/neuromancer-document/SKILL.md) | Create and maintain architecture views that agree with the design and implementation. |
 
