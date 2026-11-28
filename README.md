@@ -133,7 +133,7 @@ If you're working in an unfamiliar codebase, `neuromancer-recognize-patterns` he
 
 When code has become difficult to change or has notable smells, `neuromancer-code-hygiene` gives you a ranked assessment with evidence. It can help plan refactors when you ask, and an optional scorecard supports comparisons across repeated assessments.
 
-Test suites need maintenance too. `neuromancer-test-hygiene` helps you find brittle, redundant, obsolete, or expensive tests and decide what to do with them. It can propose clearer assertions, simpler fixtures, consolidation, replacement, or retirement. Each proposed reduction explains what protection remains or why the behavior no longer needs supporting. An old regression test can still be worth keeping; a smaller suite is useful when it is easier to maintain and still catches the failures that matter.
+Test suites need maintenance too. `neuromancer-test-hygiene` helps you find brittle, redundant, obsolete, or expensive tests and decide what to do with them. It can propose clearer assertions, simpler fixtures, consolidation, replacement, or retirement. Each proposed reduction explains what protection remains or why behavior no longer needs supporting.
 
 The skill also helps establish a test policy in your existing project guidance: what evidence a change needs, when existing tests are enough, and how to handle retirement or quarantine. Adoption discovers that policy; planning, implementation, and review apply it to the affected work. There is no prescribed test count, coverage target, or test framework.
 
